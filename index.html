@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Kuriero — v0.1</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">KURIERO</div>
+      <div class="sub">sortowanie paczek • v0.1</div>
+    </div>
+    <button id="installBtn" class="ghost hidden">Zainstaluj</button>
+  </header>
+
+  <main>
+    <section id="dashboard" class="screen active">
+      <div class="hero">
+        <h1>Dzisiejsze paczki</h1>
+        <p>Dodaj paczkę, wygeneruj QR i przypisz ją do trasy.</p>
+      </div>
+      <div class="stats">
+        <div><b id="statPackages">0</b><span>paczki</span></div>
+        <div><b id="statSorted">0</b><span>posortowane</span></div>
+        <div><b id="statUnassigned">0</b><span>bez trasy</span></div>
+      </div>
+      <div class="grid">
+        <button class="bigbtn" data-go="add">＋<span>Nowa paczka</span></button>
+        <button class="bigbtn" data-go="scan">▣<span>Skanuj QR</span></button>
+        <button class="bigbtn" data-go="packages">▤<span>Paczki</span></button>
+        <button class="bigbtn" data-go="routes">⌁<span>Trasy</span></button>
+      </div>
+    </section>
+
+    <section id="add" class="screen">
+      <div class="section-head"><button class="back" data-go="dashboard">‹</button><h2>Nowa paczka</h2></div>
+      <form id="packageForm">
+        <label>Firma
+          <select id="company" required></select>
+        </label>
+        <label>Odbiorca
+          <input id="recipient" autocomplete="name" placeholder="np. Jan Kowalski">
+        </label>
+        <label>Ulica i numer
+          <input id="street" placeholder="np. Poznańska 24">
+        </label>
+        <div class="two">
+          <label>Kod pocztowy
+            <input id="postal" inputmode="numeric" placeholder="88-100">
+          </label>
+          <label>Miejscowość
+            <input id="city" required placeholder="Inowrocław">
+          </label>
+        </div>
+        <label>Telefon (opcjonalnie)
+          <input id="phone" inputmode="tel" placeholder="600 000 000">
+        </label>
+        <label>Dane z SMS / notatki (opcjonalnie)
+          <textarea id="raw" rows="3" placeholder="Wklej tutaj tekst SMS-a lub notatki."></textarea>
+        </label>
+        <button class="primary" type="submit">Utwórz paczkę + QR</button>
+      </form>
+    </section>
+
+    <section id="created" class="screen">
+      <div class="section-head"><button class="back" data-go="dashboard">‹</button><h2>Paczka utworzona</h2></div>
+      <div class="card center">
+        <div id="qrBox"></div>
+        <h3 id="createdId"></h3>
+        <p id="createdAddress"></p>
+        <p id="createdRoute" class="pill"></p>
+        <button id="printBtn" class="primary">Drukuj / udostępnij etykietę</button>
+        <button class="secondary" data-go="add">Dodaj kolejną</button>
+      </div>
+    </section>
+
+    <section id="scan" class="screen">
+      <div class="section-head"><button class="back" data-go="dashboard">‹</button><h2>Skanuj QR</h2></div>
+      <div id="reader" class="reader"></div>
+      <div id="scanResult" class="card hidden"></div>
+      <p class="hint">Na iPhonie/Androidzie zezwól przeglądarce na dostęp do aparatu.</p>
+    </section>
+
+    <section id="packages" class="screen">
+      <div class="section-head"><button class="back" data-go="dashboard">‹</button><h2>Paczki</h2></div>
+      <input id="packageSearch" class="search" placeholder="Szukaj po ID, firmie, mieście...">
+      <div id="packageList"></div>
+    </section>
+
+    <section id="routes" class="screen">
+      <div class="section-head"><button class="back" data-go="dashboard">‹</button><h2>Trasy</h2></div>
+      <div class="card">
+        <h3>Reguła zjazdu</h3>
+        <p>Docelowo aplikacja będzie liczyć rzeczywisty zjazd z Twojej trasy. Na razie ustawiamy limit.</p>
+        <label>Maks. zjazd (km)
+          <input id="detourLimit" type="number" min="1" value="100">
+        </label>
+      </div>
+      <div id="routeList"></div>
+      <div class="card">
+        <h3>Dodaj trasę</h3>
+        <form id="routeForm">
+          <label>Nazwa trasy
+            <input id="routeName" required placeholder="np. Trasa Północ">
+          </label>
+          <label>Miasta po kolei
+            <textarea id="routeCities" required rows="3" placeholder="Inowrocław, Bydgoszcz, Toruń, Warszawa"></textarea>
+          </label>
+          <button class="primary">Zapisz trasę</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Eksport</h3>
+        <button id="csvBtn" class="secondary">Eksportuj paczki do CSV</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button data-go="dashboard">⌂<span>Start</span></button>
+    <button data-go="add">＋<span>Dodaj</span></button>
+    <button data-go="scan">▣<span>Skanuj</span></button>
+    <button data-go="packages">▤<span>Paczki</span></button>
+    <button data-go="routes">⌁<span>Trasy</span></button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
