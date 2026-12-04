@@ -59,8 +59,14 @@ function recalc(){
 }
 $('#company').addEventListener('change',()=>{renderOrders()});
 $('#orderChoice').addEventListener('change',()=>{
- const isExisting=$('#orderChoice').value!=='new';
- $('#manualDiscount').checked=isExisting;
+ const orderId=$('#orderChoice').value;
+ const companyId=$('#company').value;
+
+ const hasPreviousPackage=state.packages.some(p=>
+   p.orderId===orderId && p.companyId===companyId
+ );
+
+ $('#manualDiscount').checked=orderId!=='new' && hasPreviousPackage;
  recalc();
 });
 ['parcelType','basePrice','manualDiscount','detourFee','customDetour','codFee','codAmount'].forEach(id=>$('#'+id).addEventListener('input',recalc));
