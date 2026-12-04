@@ -1,34 +1,18 @@
-# KURIERO v0.1 — darmowy prototyp
+# KURIERO v0.2 — prototyp
 
-Pierwsza wersja aplikacji do:
-- dodawania paczek,
-- przypisywania paczek do firm,
-- automatycznego nadawania ID,
-- generowania QR,
-- drukowania etykiety przez okno drukowania,
-- skanowania QR aparatem telefonu,
-- oznaczania paczek jako posortowane,
-- definiowania tras miastami,
-- przypisywania paczki do trasy po zgodności miejscowości,
-- eksportu paczek do CSV.
+Rozszerzenie prototypu KURIERO o:
+- numer zlecenia i możliwość wyboru istniejącego zlecenia,
+- rodzaj przesyłki i wagę,
+- ręczny wybór ceny podstawowej,
+- rabat 50% dla kolejnej paczki w tym samym zleceniu (pracownik zaznacza pole),
+- dopłatę za odbicie od trasy (0 / 100 / 200 zł lub indywidualna),
+- dopłatę za pobranie 20 zł,
+- kwotę pobrania od odbiorcy,
+- status płatności,
+- automatyczne podsumowanie ceny przewozu,
+- wyświetlanie kwot na ekranie paczki, w skanerze i eksporcie CSV.
 
-## Ważne
-To jest prototyp PWA. Dane są przechowywane lokalnie w przeglądarce (`localStorage`).
-Na kolejnym etapie zamienimy to na wspólną bazę danych, aby 4 użytkowników widziało te same paczki.
-
-QR i skaner korzystają z darmowych bibliotek ładowanych z CDN, więc przy pierwszym uruchomieniu potrzebny jest internet.
-
-## Uruchomienie
-Najprościej opublikować folder jako darmową stronę statyczną (np. GitHub Pages). Po otwarciu strony na iPhone/Android można dodać ją do ekranu głównego.
-
-## Następny etap
-1. Wspólna baza dla Ciebie, 2 kierowców i sortowni.
-2. Konta/role użytkowników.
-3. Firmy i punkty odbioru.
-4. Import danych z SMS/tekstu.
-5. Odczyt papierowej listy ze zdjęcia.
-6. Geokodowanie adresów.
-7. Automatyczne przypisywanie do istniejących tras z limitem zjazdu 100 km.
-8. Optymalizacja kolejności adresów.
-9. Integracja/eksport do Google Maps.
-10. Drukowanie bezpośrednio na wybranej drukarce termicznej.
+## Ważne ograniczenia
+To nadal prototyp lokalny: dane są zapisywane w localStorage przeglądarki. Nie jest to wspólna baza dla kilku użytkowników. Nie wpisuj prawdziwych danych klientów, dopóki nie dodamy logowania, wspólnej bazy i zabezpieczeń.
+Ceny w przedziałach są wpisywane ręcznie. Pole rabatu 50% trzeba zaznaczyć dla kolejnej paczki w tym samym zleceniu. System nie weryfikuje jeszcze automatycznie, czy paczka faktycznie jest drugą w tym samym zleceniu.
+Przypisywanie tras nadal opiera się wyłącznie na zgodności nazwy miejscowości; nie oblicza rzeczywistych objazdów.

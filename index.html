@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#111827">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
-  <title>Kuriero — v0.1</title>
+  <title>Kuriero — v0.2</title>
 </head>
 <body>
   <header class="topbar">
     <div>
       <div class="brand">KURIERO</div>
-      <div class="sub">sortowanie paczek • v0.1</div>
+      <div class="sub">sortowanie paczek • v0.2</div>
     </div>
     <button id="installBtn" class="ghost hidden">Zainstaluj</button>
   </header>
@@ -39,7 +39,12 @@
     <section id="add" class="screen">
       <div class="section-head"><button class="back" data-go="dashboard">‹</button><h2>Nowa paczka</h2></div>
       <form id="packageForm">
-        <label>Firma
+        <h3 class="form-title">1. Dane zlecenia</h3>
+        <label>Numer zlecenia
+          <select id="orderChoice"><option value="new">＋ Nowe zlecenie</option></select>
+          <small>Wybierz istniejące zlecenie tego samego klienta albo utwórz nowe.</small>
+        </label>
+        <label>Firma / klient
           <select id="company" required></select>
         </label>
         <label>Odbiorca
@@ -62,6 +67,65 @@
         <label>Dane z SMS / notatki (opcjonalnie)
           <textarea id="raw" rows="3" placeholder="Wklej tutaj tekst SMS-a lub notatki."></textarea>
         </label>
+        <h3 class="form-title">2. Parametry przesyłki</h3>
+        <label>Rodzaj przesyłki
+          <select id="parcelType" required>
+            <option value="bumper">Zderzak (250–300 zł)</option>
+            <option value="hood">Maska (250–350 zł)</option>
+            <option value="tailgate">Klapa bagażnika (150–400 zł)</option>
+            <option value="oversize">Gabaryt niestandardowy (400–500 zł)</option>
+            <option value="pallet">Paleta 120 × 80 cm (350–400 zł)</option>
+            <option value="halfPallet">Półpaleta 60 × 40 cm (200–300 zł)</option>
+            <option value="other">Inna / indywidualna wycena</option>
+          </select>
+        </label>
+        <label>Waga (kg)
+          <input id="weight" type="number" min="0" step="0.1" placeholder="np. 18">
+          <small>Powyżej 80 kg lub przesyłka niestandardowa wymaga indywidualnej wyceny.</small>
+        </label>
+        <label>Cena podstawowa (zł) – wybierz ręcznie
+          <input id="basePrice" type="number" min="0" step="0.01" required placeholder="Wpisz cenę z przedziału">
+          <small id="priceHint">Wpisz kwotę mieszczącą się w przedziale dla wybranego rodzaju.</small>
+        </label>
+        <label class="checkline"><input id="manualDiscount" type="checkbox"> To kolejna paczka w tym samym zleceniu – nalicz 50% ceny</label>
+
+        <h3 class="form-title">3. Rozliczenie</h3>
+        <label>Dopłata za odbicie od trasy
+          <select id="detourFee">
+            <option value="0">Brak dopłaty — 0 zł</option>
+            <option value="100">Do 50 km — 100 zł</option>
+            <option value="200">Od 50 do 100 km — 200 zł</option>
+            <option value="custom">Indywidualna</option>
+          </select>
+        </label>
+        <label id="customDetourWrap" class="hidden">Indywidualna dopłata za trasę (zł)
+          <input id="customDetour" type="number" min="0" step="0.01" value="0">
+        </label>
+        <label>Dopłata za pobranie
+          <select id="codFee">
+            <option value="0">Brak pobrania — 0 zł</option>
+            <option value="20">Pobranie — 20 zł</option>
+          </select>
+        </label>
+        <label>Kwota pobrania od odbiorcy (zł)
+          <input id="codAmount" type="number" min="0" step="0.01" value="0">
+          <small>To kwota, którą kierowca ma odebrać od odbiorcy, nie cena przewozu.</small>
+        </label>
+        <label>Status płatności za przewóz
+          <select id="paymentStatus">
+            <option value="prepaid">Opłacona z góry</option>
+            <option value="cod">Do zapłaty przy dostawie</option>
+            <option value="unpaid">Nieopłacona — do wyjaśnienia</option>
+          </select>
+        </label>
+        <div class="price-summary">
+          <div><span>Cena podstawowa</span><b id="sumBase">0,00 zł</b></div>
+          <div><span>Rabat na kolejną paczkę</span><b id="sumDiscount">0,00 zł</b></div>
+          <div><span>Dopłata za trasę</span><b id="sumDetour">0,00 zł</b></div>
+          <div><span>Dopłata za pobranie</span><b id="sumCodFee">0,00 zł</b></div>
+          <div class="total"><span>Ostateczna cena przewozu</span><b id="sumTotal">0,00 zł</b></div>
+          <div><span>Do pobrania od odbiorcy</span><b id="sumCollect">0,00 zł</b></div>
+        </div>
         <button class="primary" type="submit">Utwórz paczkę + QR</button>
       </form>
     </section>
